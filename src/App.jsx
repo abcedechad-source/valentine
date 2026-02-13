@@ -4,9 +4,36 @@ import confetti from "canvas-confetti";
 function App() {
   const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(true);
+  const [currentQuote, setCurrentQuote] = useState(null);
   const audioRef = useRef(null);
 
+  const quotes = [
+    "You make every moment feel special.",
+    "I love the way you smile at me.",
+    "Getting to know you is my favorite adventure.",
+    "You make my heart race in the best way.",
+    "I'm grateful for the time we spend together.",
+    "You are worth every effort I make.",
+    "I can't wait to see what our story becomes.",
+    "You bring out the best in me.",
+    "Every day with you feels like a blessing.",
+    "I'm falling for you more and more.",
+    "You are someone truly special.",
+    "I love how you make me feel.",
+    "With you, I found something beautiful.",
+    "You inspire me to be better.",
+    "I'm so lucky to have you in my life.",
+    "You are exactly what I've been looking for.",
+    "I appreciate everything about you.",
+    "You make my life brighter.",
+    "I hope we continue this journey together.",
+    "You are worth taking a chance on."
+  ];
+
   useEffect(() => {
+    // Set initial random quote
+    setCurrentQuote(quotes[Math.floor(Math.random() * quotes.length)]);
+    
     const stored = localStorage.getItem("envelopeOpen");
     if (stored === "true") setEnvelopeOpen(true);
     
@@ -59,6 +86,11 @@ function App() {
       }
       setMusicPlaying(!musicPlaying);
     }
+  };
+
+  const getNewQuote = () => {
+    const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+    setCurrentQuote(randomQuote);
   };
 
   return (
@@ -171,6 +203,23 @@ function App() {
           May I be your Online Valentine's Day, Ep? 💖
         </h1>
 
+        {/* Love Quotes Section */}
+        {currentQuote && (
+          <div className="mb-8 bg-white bg-opacity-90 rounded-lg shadow-lg p-6 sm:p-8 border-2 border-pink-300 animate-fade-in">
+            <p className="text-pink-700 text-base sm:text-lg italic font-serif mb-6 text-center leading-relaxed">
+              "{currentQuote}"
+            </p>
+            <div className="flex justify-center">
+              <button
+                onClick={getNewQuote}
+                className="bg-pink-500 text-white px-6 sm:px-8 py-2 sm:py-3 rounded-full text-sm sm:text-base hover:bg-pink-600 transition shadow-md transform hover:scale-105 duration-200"
+              >
+                New Quote ✨
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Envelope */}
         <div className="flex flex-col items-center justify-center">
           {!envelopeOpen ? (
@@ -202,24 +251,24 @@ function App() {
                 {/* Letter content */}
                 <div className="relative z-10">
                   <p className="text-pink-800 text-sm sm:text-base leading-relaxed font-serif whitespace-pre-line mb-6">
-                    Hi Ferry Rose Bagol,
+                    My Dearest Ferry Rose,
                   </p>
                   
                   <p className="text-pink-700 text-sm sm:text-base leading-relaxed drop-shadow-sm mb-8 text-justify">
-                    I really enjoy the time we spend talking and getting to know each other. Even though we're still in the early stages, I feel a genuine connection with you.
+                    I wanted to tell you something on this special day. Getting to know you has been such a wonderful journey. Every conversation with you brings a smile to my face and makes my heart feel lighter.
                   </p>
                   
                   <p className="text-pink-700 text-sm sm:text-base leading-relaxed drop-shadow-sm mb-8 text-justify">
-                    The way you share your thoughts and the little things about your day make me smile and feel comfortable. I appreciate having someone like you to talk to—someone who is kind, thoughtful, and real.
+                    I admire your kindness, your laughter, and the way you make me feel special. There's something truly magical about you that draws me closer with each passing day.
                   </p>
                   
                   <p className="text-pink-700 text-sm sm:text-base leading-relaxed drop-shadow-sm text-justify">
-                    It may sound simple, but just knowing we can share these moments means a lot to me, and I look forward to learning more about you every day. 💗
+                    I don't know what the future holds, but I know I want you to be a part of it. Thank you for giving me a chance. You mean more to me than words can express. 💗
                   </p>
                   
                   <div className="mt-8 text-right">
-                    <p className="text-pink-700 text-sm font-serif">Your Biggest Fan Of Your Life,</p>
-                    <p className="text-pink-700 text-lg font-bold">Chad RV G. Abcede💗</p>
+                    <p className="text-pink-700 text-sm font-serif">Yours with all my heart,</p>
+                    <p className="text-pink-700 text-lg font-bold">Chad 💗</p>
                   </div>
                 </div>
               </div>
